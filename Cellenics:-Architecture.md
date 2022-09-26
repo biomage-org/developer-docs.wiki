@@ -50,7 +50,7 @@ The UI has an in-browser cache (we use [localforage](https://github.com/localFor
 
 The API is written in Node.js and uses Express service that stays in the middle between the UI and the backends and the Data Model. 
 Authorises each request it receives using a Nodejs authoriser module. The also API computes “simple” tasks like:
-- getting data from DynamoDB or the S3 buckets
+- getting data from RDS Aurora or the S3 buckets
 - submitting “heavyweight” tasks (tasks that involve manipulation of the single cell count matrix file) to one of the backends. 
 - creating SQS queues
 - associating existing worker instances with an experiment
@@ -70,7 +70,7 @@ The worker runs in EKS Fargate is a "worker" profile, set in the iac repo in the
 Here are the main AWS resources that are used within Cellenics:
 
 - AWS S3 buckets, where we keep analysis results, processed and unprocessed datasets. 
-- AWS DynamoDB tables, where we keep experiment-specific information. 
+- AWS RDS + Aurora SQL tables, where we keep experiment-specific information. 
 - AWS Step Functions state machines, which we use for running Data Processing pipelines.
 - AWS EKS, where we run instances of the API, UI, worker, and the pipeline.
 - AWS Fargate, used within AWS EKS for running the worker and the pipeline.
