@@ -1,4 +1,14 @@
-### Cases when the K8s cluster is using the wrong ALB
+# How does this work?
+Read more about how this works in the README in the iac repository.
+In a nutshell, we delpoy:
+- load balancer controller (in deploy-infra script)
+- ingress (part of the nodejs charts)
+- application load balancer, aka ALB (as part of cloudformation, in deploy-infra script)
+
+The load balancer controller looks at the annotations of the ingress and links the ingress to an ALB. Deciding the right ALB to link the ingress with is based on the annotations and their values. The load balancer controller either reuses an already existing ALB or creates its own one. 
+Here is a doc of the annotations and their default values: https://kubernetes-sigs.github.io/aws-load-balancer-controller/v2.2/guide/ingress/annotations/
+
+# Cases when the K8s cluster is using the wrong ALB
 By *wrong*, we mean that:
 - K8s cluster is not using the ALB created by the `infra/cf-load-balancer.yaml` via `deploy-infra script`
 
