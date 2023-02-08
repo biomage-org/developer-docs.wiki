@@ -13,13 +13,9 @@ The steps here follow a blog post on [How to Enable MFA Delete](https://blog.sea
 
 ## Steps to enable MFA Delete
 
-1. Log into the root account in AWS.
-2. Get the ARN of the MFA associated with the root account.
-3. Enable MFA delete on the S3 bucket.
-
 Run the following CLI command, using the credentials of the root account:
 ```
-aws s3api put-bucket-versioning --bucket <bucket_name> --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa "<MFA_ARN> <MFA_code>"
+aws s3api put-bucket-versioning --bucket <bucket_name> --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa "arn:aws:iam::242905224710:mfa/root-account-mfa-device <MFA_code>"
 ```
 
 3. Test that MFA delete has been enabled. To do that, upload a file (e.g. a text file) to the bucket and then delete the file. Because the bucket is versioned, the file is not permanently deleted, it had just been attached a delete marker. Permanently delete the file by toggling "show versions, selecting the deleted test file and delete it. You should not be able to delete the file via the console. To permanently delete the file, you will have to do so via the command line or by disabling MFA delete on the bucket before deleting the file. 
