@@ -11,11 +11,13 @@ The steps here follow a blog post on [How to Enable MFA Delete](https://blog.sea
 3. User enabling the feature should have access to the MFA device.
 4. Versioning enabled for the bucket.
 
-## Enabling MFA
+## Steps to enable MFA Delete
 
-1. Get the ARN of the MFA associated with the root account. To do this, can go to the console and check.
-2. Enable MFA delete on the S3 bucket:
+1. Log into the root account in AWS.
+2. Get the ARN of the MFA associated with the root account.
+3. Enable MFA delete on the S3 bucket.
 
+Run the following CLI command, using the credentials of the root account:
 ```
 aws s3api put-bucket-versioning --bucket <bucket_name> --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa "<MFA_ARN> <MFA_code>"
 ```
