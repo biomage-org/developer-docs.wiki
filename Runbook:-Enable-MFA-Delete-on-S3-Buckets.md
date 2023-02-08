@@ -1,6 +1,6 @@
 ## Background
 
-Enabling [MFA Delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html) prevents accidental deletion of objects from the bucket. This runbook 
+Enabling [MFA Delete](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiFactorAuthenticationDelete.html) prevents accidental deletion of objects from the bucket.
 
 The steps here follow a blog post on [How to Enable MFA Delete](https://blog.searce.com/how-to-enable-mfa-delete-s3-bucket-feature-ad3abb965301)
 
