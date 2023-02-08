@@ -6,7 +6,7 @@ The steps here follow a blog post on [How to Enable MFA Delete](https://blog.sea
 
 ## Requirements
 
-1. Access to the root account. Only the root account can enable/disable versioning.
+1. Access to the root account. Only the root account can enable/disable MFA delete on a bucket.
 2. MFA registered assigned to the root account.
 3. Access to the MFA device
 4. Versioning enabled for the bucket.
